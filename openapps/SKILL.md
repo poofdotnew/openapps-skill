@@ -95,6 +95,7 @@ family.
 | CLI, deploy, environments, source sync, domains, project config, collaborators, prompt-driven builds | **openapps-deploy** |
 | Bring or migrate an existing app; first assess preserving its stack and hosting | **openapps-deploy** ([existing app guide](../openapps-deploy/docs/porting-an-existing-app.md)) |
 | A third-party API the app needs: is it on OpenApps, callable through x402, or requestable | **openapps-backend** ([ctx.services](../openapps-backend/docs/functions-ctx-services.md)) |
+| Take card payments in an app (Stripe Connect, `service:card`, `CARD_CHECKOUT`) | **openapps-backend** ([card payments](../openapps-backend/docs/card-payments.md)) |
 | Embedded wallets, Solana, tokens, onchain transactions, onramp | **openapps-onchain** |
 
 For a complete app, work through backend, frontend, then deploy. Add onchain
@@ -143,6 +144,7 @@ Read the reference needed for the current task.
 | The agent an app has from creation, live values and preview values, running an Owned app's agent on your own computer (`npx openapps agent connect`), Owned / on sale / publicly owned, requesting an APO, the token sale, mainnet, source sync, one sale per app | [Lifecycle](docs/lifecycle.md) |
 | What the app's agent may do in the app without review, rules that bound it, and money from the treasury to the app | [The app's agent in your app](docs/app-agent.md) |
 | App capability availability, unsupported dependencies, catalog requests, x402 payment and recovery semantics | [Capability ladder](docs/capability-ladder.md) |
+| Card payments in an Owned app (allowed while Owned, stop at the APO) | [Card payments](../openapps-backend/docs/card-payments.md) |
 | What the APO request checks: oApp mode, required boundaries and egress grants, secrets, the served site, `npx openapps propose` | [Launch gate](docs/launch-gate.md) |
 | `npx openapps oapp preflight` and its report | [Preflight](docs/preflight.md) |
 | Hide the platform widget on an Owned app (a publicly owned app always shows it) | [Hide the widget](../openapps-frontend/docs/frontend-hosting.md#hide-the-widget) |

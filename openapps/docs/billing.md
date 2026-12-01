@@ -244,8 +244,12 @@ allowance.
 
 ## App Payments
 
-If an app built on OpenApps needs to charge its own end-users, use direct USDC or
-the app's own payment provider integrated through functions and secrets.
+If an app built on OpenApps needs to charge its own end-users, it can take card
+payments through OpenApps (paid to the owner's own Stripe account, with a 1%
+platform fee), accept direct USDC, or use the app's own payment provider
+integrated through functions and secrets.
+Card payments are in early access: OpenApps switches them on for each app, and a
+function uses them through `service:card`; see [card-payments.md](../../openapps-backend/docs/card-payments.md).
 
 When using your own provider, verify payment server-side, write an idempotent
 claim record, and grant goods or credits through the app's policy-protected data
@@ -254,6 +258,7 @@ against the provider.
 
 ## Related
 
+- [card-payments.md](../../openapps-backend/docs/card-payments.md) - card payments through OpenApps
 - [accept-crypto.md](../../openapps-onchain/docs/accept-crypto.md) - direct USDC settlement
 - [functions.md](../../openapps-backend/docs/functions.md) - provider calls from backend code
 - [secrets.md](../../openapps-backend/docs/secrets.md) - using your own provider API keys
