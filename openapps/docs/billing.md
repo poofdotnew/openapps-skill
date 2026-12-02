@@ -245,8 +245,8 @@ allowance.
 ## App Payments
 
 If an app built on OpenApps needs to charge its own end-users, it can take card
-payments through OpenApps (paid to the owner's own Stripe account, with a 1%
-platform fee), accept direct USDC, or use the app's own payment provider
+payments or monthly and yearly card subscriptions through OpenApps (paid to the
+owner's own Stripe account, with a 1% platform fee), accept direct USDC, or use the app's own payment provider
 integrated through functions and secrets.
 Card payments are in early access: OpenApps switches them on for each app, and a
 function uses them through `service:card`; see [card-payments.md](../../openapps-backend/docs/card-payments.md).
