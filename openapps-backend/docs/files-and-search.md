@@ -171,11 +171,14 @@ Redeploy existing staging functions so their pinned runtime includes the method.
 ### Saving a file from a function
 
 **Staging preview.** Deploy the app and its functions with `--env staging` to use this method.
-Use `await ctx.bounded.setFile(filePath, base64, { contentType, metadata })` to save bytes the function holds, such as a picture from an outside service, as a file in a declared storage collection.
+Use `await ctx.bounded.setFile(filePath, data, { contentType, metadata })` to save a file the function holds, such as a picture from an outside service, as a file in a declared storage collection.
 Pass a full file path named from your own data, such as `pictures/<storyId>-<page>`: saving to the same path again replaces that file, so a retried function never leaves a second one.
-The bytes are standard base64 without a data URL prefix, at most 8 MiB; a larger file still needs a client `setFile` upload, and several large files are best saved one after another.
+`data` is the file as a `Uint8Array` or `ArrayBuffer`, or as standard base64 without a data URL prefix, of at most 100 MiB, the same limit as a client upload.
+The function holds the whole file in its memory, plus a copy while sending it, so a file near that limit is too large to save from a function.
+Pass a large file as bytes rather than as base64, which costs more memory to decode, and save several large files one after another.
 Pass `contentType` for anything but a JPEG, PNG, WebP or GIF image, which is recognized from its bytes; any other file without it is stored as `application/octet-stream`.
 `metadata` sets your declared fields, validated as for the client's `setFile`, and unlike the client it also applies when a save replaces a file.
+It travels in a request header, so it may take at most 8 KiB once JSON-stringified and URI-encoded.
 OpenApps checks the acting identity, verified function origin, the collection's create rule (its update rule when a file is already at that path), and invariants before storing the file.
 A replaced file keeps its `uploadedBy`.
 A scheduled function without `actAs` saves with a null user identity and a verified function origin, which the create rule can check.
