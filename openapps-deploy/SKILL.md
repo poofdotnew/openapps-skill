@@ -37,7 +37,8 @@ Read only the reference needed for the current task.
 | Normal web account login, session refresh, headless OTP, account switching | [docs/accounts.md](docs/accounts.md) |
 | Hosted web frontend, preview, private/public access | [frontend-hosting.md](../openapps-frontend/docs/frontend-hosting.md) |
 | Multi-environment policies: per-env app id, constants, schedule cadence, function scoping | [docs/environments.md](docs/environments.md) |
-| Build an app from a prompt, iterate with `edit`, watch/cancel/gate a run | [docs/cli-reference.md](docs/cli-reference.md) (Prompt-driven builds) |
+| Create an app with its own agent, bring an app you have to one, print its agent page or choose who sees it | [docs/cli-reference.md](docs/cli-reference.md) (An app with its own agent) |
+| Change a deployed app from a prompt with `edit`, watch/cancel/gate a run | [docs/cli-reference.md](docs/cli-reference.md) (Prompt-driven builds) |
 | Source sync, `--with-source`, clone, pull | [docs/source-sync.md](docs/source-sync.md) |
 | Bring or migrate an existing app; preserve its stack where supported and agree on any material migration | [docs/porting-an-existing-app.md](docs/porting-an-existing-app.md) |
 | Third-party API discovery, readiness, and requests: `npx openapps services search/describe/request/status` | [docs/cli-reference.md](docs/cli-reference.md) (Capabilities) |

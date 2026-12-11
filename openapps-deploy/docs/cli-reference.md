@@ -793,12 +793,37 @@ The local-policy test does not replace that app's deployed policy.
 the dashboard's Policy tests tab and CI). `push` merges by fileName unless
 `--replace`; `pull` won't overwrite local files without `--force`.
 
-## Prompt-driven builds - `create`, `edit`, `builds`
+## An app with its own agent - `create`, `bring`, `page`
 
-OpenApps' own build agent writes the app from a prompt. The same control plane
-the hosted create page and the in-app widget drive: a prompt creates the app and
-its first build, and later prompts iterate on it. A run started from the CLI is
-the same object the widget shows, and vice versa.
+`create` makes an app from an idea together with its own agent, which builds the first version and keeps working on it.
+`bring` gives an app you already have its own agent; deploy it with its source first.
+Both print the app's agent page, where its creator follows the agent and talks to it, and neither links this folder: later commands about the app take `--app-id <appId>`.
+
+| Command | Does | Key flags |
+|---|---|---|
+| `create <idea>` | Create an app with its own agent, which builds it, and print its agent page | `--name`, `--tagline`, `--icon`, `--focus`, `--public-page` |
+| `bring` | Give the app in this folder (or `--app-id`) its own agent and print its agent page; with `--github <owner>/<name>` it makes nothing and prints a link where the creator brings in that repository | `--app-id`, `--about`, `--name`, `--tagline`, `--icon`, `--focus`, `--public-page`, `--github` |
+| `page [public\|private]` | Print the app's agent page, a private one included, or first choose who can see it | `--app-id` |
+
+```bash
+npx openapps create "a notes app with tags and search"   # the app and its own agent, which builds it
+npx openapps bring                                       # give the app in this folder its own agent
+npx openapps page --app-id <appId>                       # print its agent page
+npx openapps page public --app-id <appId>                # let anyone find it
+```
+
+A new app's page is private unless `--public-page`; who can open the app's own site is a separate setting.
+`bring` first checks that the app can be brought: an app that is not ready gets nothing made, and the refusal names the fix.
+Run the same `create` or `bring` again after an error and it picks up the same app instead of creating a second one.
+`--json` emits one document with `ok`, `action`, `appId`, `rootAppId`, `name`, `slug`, `pageUrl`, `isPrivate` and `status`, plus `next` (each step's `command` and `why`) for `create` and `bring`, and `alreadyHadAgent: true` when the run made nothing new.
+`bring --github` emits `ok`, `action`, `github`, `launchUrl` and `created: false` instead.
+A refusal carries `code`, `error`, and a `fix` command or `url` where there is one.
+`--quiet` prints the page URL.
+[Once the app has its own agent](../../openapps/SKILL.md#once-the-app-has-its-own-agent) says how your coding agent keeps contributing.
+
+## Prompt-driven builds - `edit`, `builds`
+
+The platform's build agent can also change an app you deployed yourself from a prompt: `edit` submits the prompt against the linked app and watches its build.
 
 This is the alternative to authoring the app yourself. When YOU are writing the
 policy and the client, use `init` / `deploy` instead - handing the
@@ -806,7 +831,6 @@ work to the build agent is a different product, not a shortcut for the same one.
 
 | Command | Does | Key flags |
 |---|---|---|
-| `create <prompt>` | Create an app from a prompt, submit its first build, watch it to completion, and link the app so the next command resolves it | `--name`, `--no-watch`, `--timeout` (default 30m; `0` waits indefinitely) |
 | `edit <prompt>` (alias `iterate`) | Submit an edit prompt against the linked app and watch the build | `--app-id` (defaults to `openapps.json`), `--no-watch`, `--timeout` |
 | `builds list` | Recent runs with state, operation, and prompt | `--app-id`, `--limit` |
 | `builds watch [runId]` | Watch a run; with no run id, the newest unfinished one | `--app-id`, `--timeout` |
@@ -814,22 +838,12 @@ work to the build agent is a different product, not a shortcut for the same one.
 | `builds gate <runId> <gateId>` | Decide a gate that parked a run | `--approve` / `--reject` (exactly one), `--note`, `--app-id` |
 
 ```bash
-npx openapps create "a notes app with tags and search"   # create + first build + watch
 npx openapps edit "add a dark mode toggle"               # iterate on the linked app
 npx openapps builds list --limit 5
 npx openapps builds watch                                # reattach to the newest live run
 ```
 
 Either login lane works: a web session (`npx openapps login`) or a local signing key.
-`create` records the new app the same way `deploy --create` does, so `edit` and
-`builds` resolve it from the project with no `--app-id`.
-
-**A created app is private.** Genesis mints every app behind the OpenApps site
-gate, so its url shows visitors the private-site page until you publish it:
-
-```bash
-npx openapps site privacy public --app-id <id>
-```
 
 Each edit builds on the app's last published deployment, exactly like a widget edit.
 Watching is a poll, not a stream; interrupting a watch **detaches only** - the run
@@ -843,7 +857,7 @@ and the terminal `promoted`, `failed`, `canceled`, `rejected`, `expired`,
 
 `--json` emits exactly one document. Watching to completion emits the final run
 (`appId`, `runId`, `state`, `appUrl`, `previewUrl`, `gates`, `stageSummaries`,
-`usage`, plus `slug`/`url` for `create`); a run that ends anything other than
+`usage`); a run that ends anything other than
 `promoted` returns that same document as the error envelope with `ok: false` and
 `code` set to the failure reason. `--no-watch` emits the acknowledgement
 (`appId`, `runId`, `state: "queued"`) and exits 0, which is the shape to use when
@@ -851,17 +865,14 @@ an agent wants to drive `npx openapps builds watch --json` itself. A detach or a
 `--timeout` expiry is likewise one document, with `detached: true` and the
 last-seen state.
 
-`--quiet` prints the one value the next command takes: the app id for `create`
-and `edit`, one run id per line for `builds list`, the resulting state for
+`--quiet` prints the one value the next command takes: the app id for `edit`,
+one run id per line for `builds list`, the resulting state for
 `cancel` and `gate`.
 
 Refusals keep the server's own code and detail: `project_daily_limit_exceeded`
 (with `planId`/`usage`/`limit`/`resetsAtMs`), `insufficient_funding`,
 `free_builds_exhausted`, `usage_settlement_pending`, `prompt_too_long`,
 `app_unknown`, `auth_required`.
-Creation is journaled by idempotency key, so a create that reports the prior
-attempt as still converging is waited out on the same key rather than creating a
-second app.
 
 After a promoted run, `npx openapps clone <appId>` brings the generated source down
 locally; `npx openapps pull` fast-forwards it afterwards.

@@ -3,8 +3,8 @@
 Use this path for a new project and for ordinary releases: you author the policy
 and the client, and the CLI ships them.
 
-To have OpenApps' build agent write the app from a prompt instead, and to
-iterate on it with more prompts, see [Prompt-driven builds](cli-reference.md#prompt-driven-builds---create-edit-builds).
+To have the app's own agent write it from an idea instead, see
+[An app with its own agent](cli-reference.md#an-app-with-its-own-agent---create-bring-page).
 
 ## Initialize
 
