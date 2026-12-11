@@ -3,8 +3,9 @@
 Use this path for a new project and for ordinary releases: you author the policy
 and the client, and the CLI ships them.
 
-To have the app's own agent write it from an idea instead, see
+For a new app from an idea, `npx openapps create "<idea>"` makes the app and its own agent, which writes it; see
 [An app with its own agent](cli-reference.md#an-app-with-its-own-agent---create-bring-page).
+When you write the app yourself, this path ends by [giving it its own agent](#give-the-app-its-own-agent).
 
 ## Initialize
 
@@ -49,6 +50,9 @@ Build a static output directory, then publish it to the same app:
 npx openapps site deploy ./dist
 ```
 
+A plain static site with no build step keeps its files in a folder of their own, such as `./site`, and publishes that folder.
+Never publish the project folder itself: every file in it would go public, its policy and config included.
+
 The CLI packages the directory as one deterministic gzip-tar artifact and uploads it directly or through resumable multipart transport when needed.
 It does not sync project source unless `sourcePush` or `--with-source` explicitly requests that separate workflow.
 
@@ -61,6 +65,18 @@ npx openapps domains slug <unique-slug> --app-id <id>
 
 Use the nonempty URL in the JSON receipt, or resolve the environment-qualified slug with `npx openapps domains list --app-id <id> --env <environment> --json`.
 Keep the returned hostname exactly; do not invent an app-id URL or change site privacy to obtain one.
+
+## Give the app its own agent
+
+A new app is finished when it has its own agent and the person you work for has the link to its agent page.
+Once its policy and site are deployed with source, run this in the project folder:
+
+```bash
+npx openapps bring
+```
+
+It prints the agent page link: give it to the person without asking first.
+The page is private to them unless `--public-page` is passed, and when the app is not ready yet `bring` makes nothing and names the fix.
 
 ## Publish an Owned OpenApps frontend from local source
 

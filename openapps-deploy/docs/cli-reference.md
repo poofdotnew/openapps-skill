@@ -37,7 +37,7 @@ These limits do not replay failed mutations automatically.
 The normal CLI identity is your **web account's user id**. `npx openapps init` reuses
 or refreshes the saved session and opens browser login when needed. A separate
 `npx openapps login` is useful for explicit reauthentication, account switching, or
-headless OTP, but is not required before init.
+signing in with no browser, but is not required before init.
 
 The CLI also supports advanced local-signing sources:
 
@@ -49,8 +49,8 @@ The CLI also supports advanced local-signing sources:
   sign-in page for email or social login. The CLI uses Authorization Code + PKCE,
   stores the refreshable session in `~/.bounded/web-session.json`, and selects
   `web` for the current project when one exists. It does not create or link a
-  local key. Use `npx openapps login --email you@example.com` for a terminal OTP flow
-  when a browser is unavailable.
+  local key. When a browser is unavailable, use `npx openapps login --device`
+  ([accounts](accounts.md#sign-in-with-no-browser)).
 
 Outside a project, control-plane commands with an explicit `--app-id` also use
 the saved web session by default. They do not silently select or create
@@ -74,7 +74,7 @@ source remains an intentional wallet-mode selection.
 > `npx openapps account use --web` in the project, then `npx openapps whoami`. Profile keys
 > live at `~/.bounded/accounts/<profile>/credentials`, so one project can use your
 > default account and another can use a client/team account without committing
-> secrets. Use `npx openapps login --email ...` for web mode and `BOUNDED_PRIVATE_KEY`
+> secrets. Use `npx openapps login` (`--device` with no browser) for web mode and `BOUNDED_PRIVATE_KEY`
 > for wallet-mode CI.
 
 | Command | Does | Example |
@@ -82,7 +82,7 @@ source remains an intentional wallet-mode selection.
 | `version` | Print which CLI build you're on (version/commit/date). Same info via `npx openapps --version` / `-v`. Use after rebuilding the bundle to confirm you picked up the latest. No network/key. `--json` for fields. | `npx openapps version` |
 | `update` | Update this release build to the latest CLI from its configured HTTPS release host. Downloads the immutable binary for this OS/architecture, verifies the version-bound release signature against the public key compiled into the CLI, then checks the SHA-256 checksum and Go build metadata, and atomically replaces the running executable. Reads no project config, account, or credentials. Builds before `0.0.99` have no trust anchor and must reinstall with the curl installer. A CLI installed from npm (`openapps`, the project dev dependency) is updated by npm instead: `update` prints `npm install -D openapps@latest` and changes nothing. | `npx openapps update` |
 | `whoami` | Show the active CLI identity: wallet address or web user id, environment, account source, login/link hint if any, and this folder's app marker if present. In JSON, `linkedAccount` names the linked account: the email for an email-approved link, the approving **wallet** for a wallet-approved one, `""` when this key is not linked; read it rather than `email` to decide whether a device still needs `npx openapps link`. Wallet mode may create the selected key on first run. | `npx openapps whoami` |
-| `login` | Log the CLI into your OpenApps **web account** (the canonical identity; no key involved). By default it opens the hosted sign-in page, completes Authorization Code + PKCE through a temporary loopback callback, stores refreshable credentials in `~/.bounded/web-session.json`, and selects `account.keySource:"web"` for the current project unless `BOUNDED_ACCOUNT_FILE` supplies the process account. Use `--email <addr>` or `--no-browser` for terminal OTP when a browser is unavailable. **Headless agents:** run `npx openapps login --email <email>` with stdin held open, relay the 6-digit code from the user, then feed it to stdin. Never ask for or embed a reusable credential. | `npx openapps login` |
+| `login` | Log the CLI into your OpenApps **web account** (the canonical identity; no key involved). By default it opens the hosted sign-in page, completes Authorization Code + PKCE through a temporary loopback callback, stores refreshable credentials in `~/.bounded/web-session.json`, and selects `account.keySource:"web"` for the current project unless `BOUNDED_ACCOUNT_FILE` supplies the process account. With no browser, `--device` prints a link and code the person approves in their own browser ([sign in with no browser](accounts.md#sign-in-with-no-browser)); `--email <addr>` or `--no-browser` uses terminal OTP instead. Never ask for or embed a reusable credential. | `npx openapps login` |
 | `link` | **Wallet-mode anti-loss.** Explicitly attach THIS device's local wallet keypair to your OpenApps account via an **OAuth device flow** (device code + fingerprint approval at the dashboard `/link` page — agents should print the URL the CLI reports for their user), or use `--email` for headless OTP approval. On that page the human signs in with email/social **or a Solana wallet**; a wallet approval keys the linked account by that wallet address, so the link records no email. The link is one explicit wallet-key <-> account pair; `npx openapps login` does not create it. The keypair keeps signing — linking only adds an account association, it never rolls or replaces the key. Linking is **refused** if it would merge two unlinked accounts that both already own projects. Not used for `account.keySource:"web"`. | `npx openapps link --email you@example.com` |
 | `account` / `account use` | Show the effective account or set this project's account source in `openapps.json`: global, project, profile, env, or web. A process-only `BOUNDED_ACCOUNT_FILE` override is reported by `account --json`; unset it before `account use`. See [accounts.md](accounts.md#process-account-selection-for-automation). | `npx openapps account use --web` |
 | `account transfer-to-web` | Move ownership of this key's apps to your web account (run after `npx openapps login`; linking is NOT required, the CLI proves key possession automatically; `--yes` to confirm, `--app <appId>` repeatable for a subset). Makes the web account the owner-of-record so the key becomes a fully detachable signing credential. Works even when `npx openapps link` is refused because both sides already own projects. | `npx openapps account transfer-to-web --yes` |
@@ -192,7 +192,9 @@ too.
 
 `link` flags: `--no-browser` (just print the URL), `--email <addr>` (headless
 approval: email an OTP, read it from stdin, approve this wallet key), `--timeout
-<dur>` (default `10m`). `login` flags: `--email <addr>` (terminal OTP),
+<dur>` (default `10m`). `login` flags: `--device` (a link and code to approve
+in any browser; the default without a terminal or with `--json`), `--no-wait` (with `--device`:
+print the link and code and return), `--email <addr>` (terminal OTP),
 `--no-browser` (prompt for terminal OTP). Collaboration grants
 **control-plane** authority (manage the app), not a data-plane bypass — give data
 powers explicitly via policy rules ([admin-and-ownership.md](../../openapps-backend/docs/admin-and-ownership.md)).
@@ -209,7 +211,7 @@ Running `npx openapps account transfer-to-web --json` without `--yes` returns an
 The interactive browser device flow must expose a verification URL, user code, and security fingerprint before approval, so it is intentionally unavailable when the command must emit only one final JSON document.
 Use `npx openapps link --email you@example.com --json`, provide the OTP on stdin, and read the single `action: "linked"` result.
 The email device-link path performs its own OTP exchange and works without a saved web session.
-For commands that instead require an existing web control-plane session, such as default-web `npx openapps init` or transfer-to-web, an absent or unrefreshable session in JSON mode fails without opening a browser and directs the caller to run `npx openapps login --email <you@example.com>` first.
+For commands that instead require an existing web control-plane session, such as default-web `npx openapps init` or transfer-to-web, an absent or unrefreshable session in JSON mode fails without opening a browser and directs the caller to run `npx openapps login --device` first.
 
 Non-2xx responses and request transport/decode failures from the device start, info, approval, or polling API use `action: "deviceLink"`, the failed `stage`, and either an HTTP `statusCode` or a transport-safe fallback in JSON mode.
 Only `device_confirmation_required`, `device_already_linked`, and `account_link_would_merge_existing_projects` are preserved as upstream machine codes.
@@ -268,7 +270,7 @@ npx openapps account use --project   # use <project>/.bounded/credentials
 npx openapps account use --global    # use ~/.bounded/credentials
 npx openapps account use --env       # require BOUNDED_PRIVATE_KEY
 npx openapps account use --web       # use ~/.bounded/web-session.json
-npx openapps login --email you@example.com
+npx openapps login                   # browser sign-in; with no browser: npx openapps login --device
 ```
 
 Explicit flags still win for app/environment routing: `--app-id` and `--env`

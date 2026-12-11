@@ -102,10 +102,11 @@ npm i @bounded-sh/client   # or @bounded-sh/server
 ### Notes
 
 - All packages are under `@bounded-sh/*`. Bare `openapps` on npm is unrelated.
-- `npx openapps create "<idea>"` makes the app with its own agent, which writes
-  it, and prints the app's agent page to give the user. That is a different path
-  from the flow above: use it when the user wants the platform to write the app,
-  not when you are writing it.
+- For a new app from an idea, `npx openapps create "<idea>"` makes the app with
+  its own agent, which writes it, and prints the app's agent page; give the user
+  that link. Follow the flow above only when the user asked you to write the app,
+  then finish with `npx openapps bring`, which gives it its own agent and prints
+  the same link.
 - Functions are the trusted escape hatch: `ctx.ai.run`, `ctx.services`,
   `ctx.secrets`, `ctx.bounded`.
 - OpenApps-hosted web frontends are static or prerendered client apps, or Next.js

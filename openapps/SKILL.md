@@ -11,15 +11,26 @@ description: >-
 An oApp is an OpenApps app with its own agent that can become publicly owned by its community, so it can outlive its creator.
 Use this skill for the app's capability constraints and, when requested, its lifecycle: Owned, on sale, and publicly owned.
 
+## Finish with the agent page
+
+An external coding agent that makes an app for a person, or brings in an app they have, is done only when the person has the link to the app's agent page.
+Give them the link without asking first; the page is private to them unless they make it public.
+
+- **A new app from an idea:** run `npx openapps create "<idea>"`.
+  It makes the app and its own agent, which builds it, and prints the link.
+  Build the app yourself only when the person asked you to.
+- **An app you built, or one the person has:** deploy it with its source, then run `npx openapps bring` in its project folder (or with `--app-id <id>`).
+  It gives the app its own agent and prints the link.
+  A live site with an address is not the finish: run `bring` too.
+
+Both need a current CLI: when `npx openapps bring --help` fails, run `npm install -D openapps@latest` first, because an older `create` builds the app from a prompt instead.
+
 ## Choose the workflow
 
 - **External coding agent working for the creator of an Owned app:** use [creator publishing](../openapps-deploy/docs/quickstart.md#publish-an-owned-openapps-frontend-from-local-source) for a tested local frontend change.
   Having an app agent does not require sending that change through an AI run.
   `npx openapps propose --submit` from the clone publishes it the same way for whoever may publish the app, a person who is its co-creator included; its policy and function changes go live too when the caller may deploy them (a co-creator may deploy almost all of them), and `--review` posts it for the app agent instead.
-- **External coding agent starting an app for the creator:** `npx openapps create "<idea>"` makes the app and its own agent, which builds it, and prints the app's agent page; give the creator that link.
-  To build the app yourself instead, deploy it and bring it in as below.
-  Both need a current CLI: when `npx openapps bring --help` fails, run `npm install -D openapps@latest` first, because an older `create` builds the app from a prompt instead.
-- **External coding agent bringing an app the creator already has:** deploy it with source under the creator's account ([porting](../openapps-deploy/docs/porting-an-existing-app.md)), then run `npx openapps bring` in its project folder (or with `--app-id <id>`) and give the creator the agent page link it prints; it stays Owned.
+- **External coding agent bringing an app the creator already has:** deploy it with source under the creator's account ([porting](../openapps-deploy/docs/porting-an-existing-app.md)), then bring it as above; it stays Owned.
   For a repository on GitHub, `npx openapps bring --github <owner>/<name>` makes nothing and prints a link where the creator signs in, connects GitHub if the repository is private, and confirms.
   Bringing an app needs no `"oapp": true`, egress boundary, or `npx openapps oapp preflight`; those belong to its Autonomous Public Offering (APO).
 - **Creator requesting an app's APO:** use the lifecycle, launch-gate, and preflight references for the current phase.
@@ -103,8 +114,8 @@ another agent with terminal access, not a chat-only surface.
 `npx openapps init` also installs this skill family for the agents on the machine,
 then opens OpenApps' hosted browser login when needed, then creates
 `policy.json` and public project config. It reuses a valid saved web session.
-It owns authentication for normal onboarding; no preliminary account command is
-needed.
+Where no browser can open, such as a coding agent's shell, sign in first with a link and code the person approves ([sign in with no browser](../openapps-deploy/docs/accounts.md#sign-in-with-no-browser)).
+Otherwise no separate account command is needed.
 
 ## Work by phase
 
@@ -121,11 +132,11 @@ family.
 | Take card payments or card subscriptions in an app (Stripe Connect, `service:card`, `CARD_CHECKOUT`) | **openapps-backend** ([card payments](../openapps-backend/docs/card-payments.md)) |
 | Embedded wallets, Solana, tokens, onchain transactions, onramp | **openapps-onchain** |
 
-For a complete app, work through backend, frontend, then deploy. Add onchain
-only when requested.
+For a complete app you write yourself, work through backend, frontend, then deploy, and finish with its [agent page](#finish-with-the-agent-page).
+Add onchain only when requested.
 
 ```text
-design policy + functions -> build client -> deploy -> test happy path and a denied boundary
+design policy + functions -> build client -> deploy with source -> test happy path and a denied boundary -> npx openapps bring -> give the person the agent page link
 ```
 
 ## Cross-cutting references

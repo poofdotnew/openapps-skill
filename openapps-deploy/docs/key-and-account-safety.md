@@ -42,7 +42,8 @@ have anything to lose.
 If the project uses `account.keySource:"web"`, the CLI does not use a local wallet
 key for control-plane auth. It uses `~/.bounded/web-session.json`, created by
 `npx openapps login` through hosted browser sign-in, and refreshes the session when
-possible. `npx openapps login --email ...` is the terminal OTP fallback.
+possible.
+With no browser on the machine, `npx openapps login --device` signs in with a link and a code the person approves in any browser; see [accounts](accounts.md#sign-in-with-no-browser).
 
 ## 2. `BOUNDED_PRIVATE_KEY` — wallet CI override
 
@@ -112,18 +113,12 @@ and reviewers will see. Commit it if the project should move, revert it if the
 switch was only for one command — or run the one command from a throwaway dir
 (§3b) and leave the shared config untouched.
 
-**Browser and terminal login.** `npx openapps login` opens the hosted sign-in page,
-uses a temporary loopback callback with PKCE, then closes the callback server
-after saving the session. It sends no reusable CLI secret to the browser.
-For a headless terminal, `npx openapps login --email you@example.com`
-sends a 6-digit code to that inbox and waits for it on stdin — run it in an
-interactive terminal, read the code from the inbox, paste it, done. The session
-lands in `~/.bounded/web-session.json` and refreshes itself. There is one web
-session at a time: logging in with a second email replaces the first, so with
-two accounts expect to re-login when you switch (or keep one as the linked
-keypair and one as the web session). Don't script around the prompt with fifos;
-in `--json` mode the CLI refuses to prompt and tells you to run the login
-interactively.
+**Browser and terminal login.** `npx openapps login` opens the hosted sign-in page, uses a temporary loopback callback with PKCE, then closes the callback server after saving the session.
+It sends no reusable CLI secret to the browser.
+With no browser on the machine, such as a coding agent's shell, use `npx openapps login --device`: the person approves its link and code in any browser ([accounts](accounts.md#sign-in-with-no-browser)).
+`npx openapps login --email you@example.com` sends a 6-digit code to that inbox and waits for it on stdin, in `--json` mode too (without printing a prompt), so it is for a person typing in their own terminal; don't script around that prompt.
+The session lands in `~/.bounded/web-session.json` and refreshes itself.
+There is one web session at a time: logging in with a second email replaces the first, so with two accounts expect to re-login when you switch (or keep one as the linked keypair and one as the web session).
 
 **Naming trap:** `keySource: "global"` (the `~/.bounded/credentials` keypair)
 and `account.profile: "global"` (`~/.bounded/accounts/global/credentials`) are
@@ -181,7 +176,7 @@ npx openapps site deploy /abs/path/to/dist      # uses ~/.bounded/web-session.js
 
 Or, for a project you own, just switch in place: `npx openapps account use --web` (web
 login) or `npx openapps account use --global` (wallet), then re-deploy. If the web
-session is expired, `npx openapps login --email you@example.com` first.
+session is expired, `npx openapps login` first (with no browser, `npx openapps login --device`).
 
 **Rule of thumb: for a `site_control_denied` error, never report a deploy as
 "owner-gated / blocked" until you've tried every identity signed in on the
@@ -319,7 +314,7 @@ losing.
 > There is no key rotation.
 
 If the project already uses `account.keySource:"web"`, do not run `npx openapps link`;
-run `npx openapps login --email ...` (or the current web login method) to refresh the
+run `npx openapps login` (with no browser, `npx openapps login --device`) to refresh the
 web session.
 
 ## 7. `openapps share` - add a collaborator before you need one
@@ -352,7 +347,7 @@ app*. Add a backup owner **before** anything goes wrong.
 
 | Situation | Can you still reach the app? |
 |---|---|
-| **Web account source** (`npx openapps account use --web`) | **Yes** — log in again with `npx openapps login --email ...` if the session expires or is missing. |
+| **Web account source** (`npx openapps account use --web`) | **Yes** - log in again with `npx openapps login` (with no browser, `npx openapps login --device`) if the session expires or is missing. |
 | **Linked wallet key** (`npx openapps link`) | **Yes** — administrable from your web account. |
 | **Shared admin** (`npx openapps share … --role admin`) | **Yes** — that identity can act on the app. |
 | **Backed up the wallet key file** | **Yes** — restore the selected credentials file and you're the owner again. |
@@ -369,7 +364,8 @@ When you (an AI agent) operate OpenApps on a human's behalf:
    `appId`, environment, policy path, and account source. If absent, fall back to
    `.bounded/app.json`.
 2. **If `account.keySource` is `web`, use web auth.** Run
-   `npx openapps login --email ...` when the session is absent or stale. Do not suggest
+   `npx openapps login` when the session is absent or stale; with no browser, follow
+   [Sign in with no browser](accounts.md#sign-in-with-no-browser). Do not suggest
    `npx openapps link`; there is no local key to link in this mode.
 3. **If `account.keySource` is wallet/keypair (`global`, `project`, `profile`, or
    `env`), SUGGEST `npx openapps link` on first `deploy --create`** or share a backup
@@ -427,7 +423,7 @@ npx openapps whoami        # should show your existing owner address
 
 # Option D — web account source: log in again instead of copying a key
 npx openapps account use --web
-npx openapps login --email you@example.com
+npx openapps login         # with no browser: npx openapps login --device
 npx openapps whoami        # should show your existing web identity
 ```
 

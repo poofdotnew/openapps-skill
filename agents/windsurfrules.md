@@ -85,9 +85,10 @@ write or invoke rule, and 500 `rule_evaluation_failed` when the rule could not b
 evaluated at all (no verdict; not a denial and not a retryable `409`). Read
 `npx openapps decisions` for the cause; do not assume a retry will fail.
 
-`npx openapps create "<idea>"` makes the app with its own agent, which writes it,
-and prints the app's agent page to give the user. Use that path when the user
-wants the platform to write the app, not when you are writing it.
+For a new app from an idea, `npx openapps create "<idea>"` makes the app with its
+own agent, which writes it, and prints the app's agent page; give the user that
+link. Write the app yourself only when the user asked you to, then finish with
+`npx openapps bring`, which gives it its own agent and prints the same link.
 
 SDKs:
 

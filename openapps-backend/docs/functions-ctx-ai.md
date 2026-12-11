@@ -218,7 +218,7 @@ Credits are **per-account** (the app owner's payer pool). Two things to wire and
 1. **Use the owner's OpenApps account.** Wallet/keypair owners should run
    `npx openapps link` to attach the owner key to a web account (also the day-one
    key-safety step). Web-account owners should run `npx openapps account use --web`
-   and `npx openapps login --email ...`. Billing and credits live on that account.
+   and `npx openapps login` (`--device` with no browser). Billing and credits live on that account.
 2. **Top up through OpenApps** — never a custom checkout:
    - Stripe: `POST /billing/checkout { kind: "credits_topup", amountUsdCents, idempotencyKey }` -> redirect the user to the returned `url`. Or `npx openapps billing topup --credits <n>`. The old per-bucket `services_topup` is retired and answers `410 bucket_topup_retired`.
    - Crypto (USDC on Solana): `POST /billing/x402/intent` -> pay -> `POST /billing/x402/settle`.

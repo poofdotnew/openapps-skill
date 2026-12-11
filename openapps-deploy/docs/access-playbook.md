@@ -65,7 +65,7 @@ freshly selected global keypair may own nothing and will 401 on everything.
 each relevant identity before concluding anything**:
 
 ```bash
-npx openapps account use --web && npx openapps login --email you@example.com   # web/email session
+npx openapps account use --web && npx openapps login   # web session; with no browser, login --device
 npx openapps access --app-id <id>                                          # check as the web identity
 npx openapps account use --global                                          # your CLI keypair
 npx openapps access --app-id <id>                                          # check as the keypair
@@ -91,7 +91,7 @@ carried by a login to the linked email. So:
 npx openapps access --app-id <id> --json      # shows the owner identity (often a wallet)
 npx openapps whoami --json                     # who you are now; `linkedAccount` names the linked account
 cat ~/.bounded/account.json               # what the owner wallet is linked to
-npx openapps login --email <that-email>        # an OTP login to the LINKED email carries owner rights
+npx openapps login                             # signed in as the LINKED email, you carry its owner rights (no browser: login --device)
 npx openapps share <email> --role viewer --app-id <id>
 ```
 
@@ -162,7 +162,7 @@ For a human login, a `401` under a web source often means the session lapsed.
 Re-establish it, then re-run the check:
 
 ```bash
-npx openapps login --email you@example.com    # refresh ~/.bounded/web-session.json
+npx openapps login    # refresh ~/.bounded/web-session.json; with no browser, login --device
 npx openapps access --app-id <id>
 ```
 

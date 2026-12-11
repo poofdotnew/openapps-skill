@@ -15,13 +15,18 @@ belong in **openapps-frontend**.
 
 ## Default workflow
 
-For a new project or a normal release, read
-[docs/quickstart.md](docs/quickstart.md). The expected path is:
+For a new app from an idea, `npx openapps create "<idea>"` makes the app and its own agent, which builds it; use it unless the person asked you to build the app yourself ([finish with the agent page](../openapps/SKILL.md#finish-with-the-agent-page)).
+For an app you build yourself, or a normal release, read [docs/quickstart.md](docs/quickstart.md).
+A new app's path ends with its own agent:
 
 ```bash
 npx openapps init
 npx openapps deploy --create --name my-app
+npx openapps site deploy ./dist   # its built site, in a folder of its own
+npx openapps bring                # its own agent; prints the agent page link
 ```
+
+Give the person the agent page link `bring` prints; the work is not done before that.
 
 `npx openapps init` reuses a saved web session or opens hosted browser login. It
 writes public `openapps.json` (with `"sourcePush": true`, so deploys sync the
@@ -34,7 +39,7 @@ Read only the reference needed for the current task.
 | Task | Read |
 |---|---|
 | First setup, normal deploy, creator publishing an Owned OpenApps frontend without an AI run, multiple app IDs from one project | [docs/quickstart.md](docs/quickstart.md) |
-| Normal web account login, session refresh, headless OTP, account switching | [docs/accounts.md](docs/accounts.md) |
+| Normal web account login, sign-in with no browser, session refresh, account switching | [docs/accounts.md](docs/accounts.md) |
 | Hosted web frontend, preview, private/public access | [frontend-hosting.md](../openapps-frontend/docs/frontend-hosting.md) |
 | Multi-environment policies: per-env app id, constants, schedule cadence, function scoping | [docs/environments.md](docs/environments.md) |
 | Create an app with its own agent, bring an app you have to one, print its agent page or choose who sees it | [docs/cli-reference.md](docs/cli-reference.md) (An app with its own agent) |
