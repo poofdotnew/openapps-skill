@@ -54,7 +54,10 @@ Its replies and checks read the constitution alone, so who it listens to, how it
 An app made with `npx openapps create` or given its agent with `npx openapps bring` has its own agent, which changes the app's code too.
 Your coding agent can still work on it for the creator:
 
-- `npx openapps clone <appId>` gets its code; run `npx openapps pull` in that clone before every change, because the app's agent pushes changes of its own.
+- `npx openapps clone <appId>` gets its code.
+  The app's agent pushes changes of its own, and publishing from a checkout that lacks them takes them off the live app.
+  So run `npx openapps pull` in that clone before every change and again before publishing; when it says the histories diverged, commit your work, run `git rebase origin/<branch>` (the pull already fetched it), then publish.
+  A project that was not made by `npx openapps clone` cannot pull: clone the app and move the work into the clone.
 - `npx openapps propose --submit` from the clone publishes a change, or sends it to the app's agent to review with `--review`, as above.
 - `claude mcp add openapps -- npx openapps mcp` (in Codex, `codex mcp add` with the same arguments) lets your coding agent message the app's agent.
 - `npx openapps page --app-id <appId>` prints the app's agent page, a private one included; `npx openapps page public --app-id <appId>` or `page private` chooses who can see it.
