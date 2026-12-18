@@ -7,6 +7,24 @@ For a new app from an idea, `npx openapps create "<idea>"` makes the app and its
 [An app with its own agent](cli-reference.md#an-app-with-its-own-agent---create-bring-page).
 When you write the app yourself, this path ends by [giving it its own agent](#give-the-app-its-own-agent).
 
+<!-- toc:start -->
+## Contents
+
+Read only the line range you need.
+
+| Section | Subsections | Lines |
+|---|---|---|
+| [Initialize](#initialize) | - | L28-L41 |
+| [Deploy](#deploy) | - | L43-L61 |
+| [Publish a web frontend](#publish-a-web-frontend) | - | L63-L85 |
+| [Give the app its own agent](#give-the-app-its-own-agent) | - | L87-L97 |
+| [Publish an Owned OpenApps frontend from local source](#publish-an-owned-openapps-frontend-from-local-source) | - | L99-L129 |
+| [Develop locally](#develop-locally) | - | L131-L142 |
+| [Confirm the release](#confirm-the-release) | - | L144-L151 |
+| [Existing project](#existing-project) | - | L153-L158 |
+| [Multiple app IDs from one project](#multiple-app-ids-from-one-project) | - | L160-L194 |
+<!-- toc:end -->
+
 ## Initialize
 
 ```bash

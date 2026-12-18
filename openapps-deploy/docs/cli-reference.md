@@ -14,6 +14,30 @@ For account credit, read `.credits.pool.available` from a successful `npx openap
 A billing error is not a zero balance; retry the read and avoid paying again for an already-paid checkout.
 See [billing.md](../../openapps/docs/billing.md#checking-status) for settlement guidance.
 
+<!-- toc:start -->
+## Contents
+
+Read only the line range you need.
+
+| Section | Subsections | Lines |
+|---|---|---|
+| [Execution limits](#execution-limits) | - | L41-L57 |
+| [Identity & teams](#identity--teams) | `apps delete` - permanent, browser-confirmed app deletion, `update` - native CLI upgrades, Machine-readable onboarding, Project config - `openapps.json`, The per-app marker - `.bounded/app.json` | L59-L402 |
+| [Policy lifecycle](#policy-lifecycle) | Recover an in-progress policy deploy, Will this deploy land? (`openapps deploy preflight`), Is a fresh deploy safe? (`openapps deploy status`), Structured errors and when a recovery command is offered, Exact release provenance, `tests` - policy tests | L404-L820 |
+| [An app with its own agent - `create`, `bring`, `page`](#an-app-with-its-own-agent---create-bring-page) | - | L822-L848 |
+| [Prompt-driven builds - `edit`, `builds`](#prompt-driven-builds---edit-builds) | - | L850-L904 |
+| [Cloud source sync](#cloud-source-sync) | `propose` / `proposals` - OpenApps code changes | L906-L1019 |
+| [Billing](#billing) | - | L1021-L1042 |
+| [Capabilities - `services`](#capabilities---services) | - | L1044-L1055 |
+| [Open Apps - `oapp`](#open-apps---oapp) | `--constants`, `--environment` | L1057-L1098 |
+| [Backend code & hosting (deployed THROUGH OpenApps)](#backend-code--hosting-deployed-through-openapps) | Publication history and concurrent deployments | L1100-L1187 |
+| [Domains](#domains) | - | L1189-L1210 |
+| [Data plane](#data-plane) | `subscribe` - realtime watch from the CLI, `data get` flags (collection reads), `data aggregate` flags, `data search` flags, `data set-many` - per-bundle limit, `data delete`, `--skip-preflight` | L1212-L1348 |
+| [Debugging denied writes - `openapps decisions`](#debugging-denied-writes--openapps-decisions) | - | L1350-L1384 |
+| [Functions (the imperative escape hatch)](#functions-the-imperative-escape-hatch) | - | L1386-L1442 |
+| [Related](#related) | Interrupted site deployments | L1444-L1466 |
+<!-- toc:end -->
+
 ## Execution limits
 
 The following limits apply to CLI version 0.0.135 and later.
