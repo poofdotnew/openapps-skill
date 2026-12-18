@@ -133,7 +133,7 @@ family.
 | Bring or migrate an existing app; first assess preserving its stack and hosting | **openapps-deploy** ([existing app guide](../openapps-deploy/docs/porting-an-existing-app.md)) |
 | A third-party API the app needs: is it on OpenApps, callable through x402, or requestable | **openapps-backend** ([ctx.services](../openapps-backend/docs/functions-ctx-services.md)) |
 | Take card payments or card subscriptions in an app (Stripe Connect, `service:card`, `CARD_CHECKOUT`) | **openapps-backend** ([card payments](../openapps-backend/docs/card-payments.md)) |
-| Embedded wallets, Solana, tokens, onchain transactions, onramp | **openapps-onchain** |
+| Embedded wallets, Solana, tokens, onchain transactions, privacy rings, onramp | **openapps-onchain** |
 
 For a complete app you write yourself, work through backend, frontend, then deploy, and finish with its [agent page](#finish-with-the-agent-page).
 Add onchain only when requested.
