@@ -83,7 +83,7 @@ Do not load the local-key reference during normal onboarding; use it only when e
 
 ## Release rules
 
-- Read `openapps.json` first; its named `policy.json` is what deploys. Diff any policy generator against the committed file before running it (update or delete stale generators).
+- Read `openapps.json` first; its named `policy.json` is what deploys. Diff a policy generator's output against the committed file before running it; update or delete stale generators, never deploy stale output.
 - `npx openapps deploy` validates/compiles and refuses invalid policies before changes (no separate proof step).
 - After release-critical deploys, verify with `npx openapps apps inspect --app-id <id> --json`.
 - Resolve hosted URLs from the site receipt or `npx openapps domains list --app-id <id> --env <environment> --json`; never invent a hostname.
