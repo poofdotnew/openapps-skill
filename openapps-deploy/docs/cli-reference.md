@@ -987,6 +987,7 @@ Share it privately with someone you trust to publish backend code and invite oth
 Onchain rules decide who can move the app's funds.
 Only the owner can review and cancel pending invitations or remove another co-creator.
 When a co-creator leaves or is removed, their unused links stop working and people who already joined keep their own membership.
+If the owner previously deleted the record of a co-creator's accepted invitation, the co-creator needs to rejoin with a fresh link to invite others.
 An app agent cannot issue invitations as a co-creator.
 Another app's agent that is a co-creator posts instead.
 A change the caller may not deploy publishes nothing and is posted with `--apply`, and so is one the platform refuses at its first step; the post's JSON receipt then says why, with `published: false` and a `reason`.
