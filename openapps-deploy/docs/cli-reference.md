@@ -982,7 +982,12 @@ A function counts as changed when a file its entry imports changes, when its ent
 The backend steps need the rights the change uses: `policy:deploy`, `functions:deploy`, and `access:manage` for the policy's `access` block; the owner holds all of them.
 A person who is a co-creator publishes the rest of the backend too, functions and servers that read the app's secrets or act as another identity included.
 Only what would take the app from its owner stays as deployed: the `access`, `build`, `governance`, `oapp` and `openApps` sections, the constants the platform reads by name (such as `AGENT_ADDRESS`), and a `boundaries` lock nobody could undo (`amend: "none"`, or on an oApp a locked freeze over `boundaries`).
-Onchain rules decide who moves the app's funds, so an owner adds as co-creator only someone they trust with them.
+While the app is Owned, its owner and human co-creators can go to Settings or Constitution and select **Invite a co-creator** to create a single-use link.
+Share it privately with someone you trust to publish backend code and invite others.
+Onchain rules decide who can move the app's funds.
+Only the owner can review and cancel pending invitations or remove another co-creator.
+When a co-creator leaves or is removed, their unused links stop working and people who already joined keep their own membership.
+An app agent cannot issue invitations as a co-creator.
 Another app's agent that is a co-creator posts instead.
 A change the caller may not deploy publishes nothing and is posted with `--apply`, and so is one the platform refuses at its first step; the post's JSON receipt then says why, with `published: false` and a `reason`.
 It publishes only from a clone that holds the app's published source, on the app's own branch and against that source (no `--base`): when the app moved on since the last `npx openapps pull`, it publishes nothing and asks you to pull first.
