@@ -13,12 +13,12 @@ Read only the line range you need.
 | [Live values and preview values](#live-values-and-preview-values) | - | L39-L49 |
 | [The three modes](#the-three-modes) | - | L51-L66 |
 | [The automatic check](#the-automatic-check) | - | L68-L80 |
-| [Running an Owned app's agent on your own computer](#running-an-owned-apps-agent-on-your-own-computer) | - | L82-L111 |
-| [From Owned to publicly owned](#from-owned-to-publicly-owned) | - | L113-L143 |
-| [Backing before the sale](#backing-before-the-sale) | - | L145-L155 |
-| [What requesting an APO requires](#what-requesting-an-apo-requires) | - | L157-L184 |
-| [oApps run on mainnet](#oapps-run-on-mainnet) | - | L186-L199 |
-| [Source sync](#source-sync) | - | L201-L238 |
+| [Running an Owned app's agent on your own computer](#running-an-owned-apps-agent-on-your-own-computer) | - | L82-L119 |
+| [From Owned to publicly owned](#from-owned-to-publicly-owned) | - | L121-L151 |
+| [Backing before the sale](#backing-before-the-sale) | - | L153-L163 |
+| [What requesting an APO requires](#what-requesting-an-apo-requires) | - | L165-L192 |
+| [oApps run on mainnet](#oapps-run-on-mainnet) | - | L194-L207 |
+| [Source sync](#source-sync) | - | L209-L246 |
 <!-- toc:end -->
 
 ## One app and its agent, from the start
@@ -82,13 +82,16 @@ The interval in effect is the one the agent set, else the one saved in the app's
 ## Running an Owned app's agent on your own computer
 
 While an app is Owned, its creator or a co-creator can run its agent on their own computer: `npx openapps agent connect <app>` (an app link, name or id, or no argument inside the app's clone).
+With no app argument outside a clone, `npx openapps agent connect` opens an interactive screen where you choose which of your apps run locally and on which runner and model.
 Claude Code is the default engine and must be installed and signed in with its own login.
 Use `npx openapps agent connect <app> --engine codex` to run with Codex CLI 0.171.0 or newer on macOS or Linux instead.
 Codex needs its own ChatGPT account login in the dedicated profile the command uses; if that login is missing, follow the exact login command the CLI prints and reconnect.
-The agent uses that person's own Claude or Codex plan, so the app pays nothing for the agent's thinking; the app still pays for its hosting, its data, paid tools and any use of its cloud computer.
-These are the two supported engines.
+Use `npx openapps agent connect <app> --engine gemini` to run with Gemini CLI on macOS or Linux (requires `bwrap` on Linux).
+Gemini CLI needs its own Google login in the dedicated profile (`GEMINI_CLI_HOME`); if that login is missing, follow the exact login command the CLI prints and reconnect.
+The agent uses that person's own Claude, Codex or Gemini plan, so the app pays nothing for the agent's thinking; the app still pays for its hosting, its data, paid tools and any use of its cloud computer.
+These are the three supported engines.
 
-`--model` selects the model for the chosen engine, such as `npx openapps agent connect <app> --model sonnet` or `npx openapps agent connect <app> --engine codex --model <codex-model>`.
+`--model` selects the model for the chosen engine, such as `npx openapps agent connect <app> --model sonnet`, `npx openapps agent connect <app> --engine codex --model <codex-model>`, or `npx openapps agent connect <app> --engine gemini --model gemini-2.5-pro`.
 Without `--model`, the engine uses its own default model.
 `--effort` requests the local agent's reasoning effort, for example `npx openapps agent connect <app> --model sonnet --effort high` or `npx openapps agent connect <app> --engine codex --effort high`.
 For Claude Code, the choices are `low`, `medium`, `high`, `xhigh` and `max`.
@@ -97,12 +100,17 @@ The startup check confirms that Claude can answer.
 OpenApps cannot verify the effort level Claude applies.
 For Codex, the choices are `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` and `ultra`.
 Choose a level supported by your model.
+Gemini CLI does not support `--effort`.
 Leave off `--effort` to use the local runner's default for the selected model.
 Each run reports the model and token usage; Codex reports gross token usage for the run.
 
+When an external coding agent drives changes while `npx openapps agent connect` is running, keep the connector running and send the request through the app's Discussion board with `npx openapps agent discuss <app> "<request>" --wait` (or `post_discussion` / `send_message` over `npx openapps mcp`) rather than editing local files directly.
+That keeps the change inside the OpenApps workflow (Discussion, preview, release proposal, and agent memory) while inference runs locally on the user's plan.
+Use `--reply <messageId>` to continue an existing Discussion thread, or `--private` to send the request in your private owner chat instead.
+
 - One computer per app at a time. Ctrl-C disconnects and stops the run in progress.
 - While connected, the creator's and co-creators' chat messages, [the automatic check](#the-automatic-check) and full runs run there. The command waits to be sent a run; it does not poll.
-- Each run works in its own folder under `~/.bounded/agents/<app>/`, signed in as the app's agent, never as the person. Claude Code's sandbox confines the agent's commands to that folder and to the OpenApps, source and npm hosts and the app's own site.
+- Each run works in its own folder under `~/.bounded/agents/<app>/`, signed in as the app's agent, never as the person. Claude Code and Codex confine shell commands to the workspace and restrict network access to OpenApps, the app's sites, source and npm; Gemini CLI confines filesystem access to the workspace and blocks sandbox permission overrides.
 - The agent commits and pushes a `work/<runId>` branch. The folder starts again from `main` at every run, so work not pushed when a run ends is gone.
 - Filing a release, signing in to a website as the app's account, wallet signing, card checkout and human help run on the app's own cloud computer, which the app pays for. The agent hands that work over itself.
 - The app's page offers three places for the agent to think: In the cloud, On my computer when it's on, and Only on my computer.
