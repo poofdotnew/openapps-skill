@@ -26,16 +26,16 @@ Read only the line range you need.
 | [Policy lifecycle](#policy-lifecycle) | Recover an in-progress policy deploy, Will this deploy land? (`openapps deploy preflight`), Is a fresh deploy safe? (`openapps deploy status`), Structured errors and when a recovery command is offered, Exact release provenance, `tests` - policy tests | L404-L820 |
 | [An app with its own agent - `create`, `bring`, `page`](#an-app-with-its-own-agent---create-bring-page) | - | L822-L848 |
 | [Prompt-driven builds - `edit`, `builds`](#prompt-driven-builds---edit-builds) | - | L850-L904 |
-| [Cloud source sync](#cloud-source-sync) | `propose` / `proposals` - OpenApps code changes | L906-L1019 |
-| [Billing](#billing) | - | L1021-L1042 |
-| [Capabilities - `services`](#capabilities---services) | - | L1044-L1055 |
-| [Open Apps - `oapp`](#open-apps---oapp) | `--constants`, `--environment` | L1057-L1098 |
-| [Backend code & hosting (deployed THROUGH OpenApps)](#backend-code--hosting-deployed-through-openapps) | Publication history and concurrent deployments | L1100-L1187 |
-| [Domains](#domains) | - | L1189-L1210 |
-| [Data plane](#data-plane) | `subscribe` - realtime watch from the CLI, `data get` flags (collection reads), `data aggregate` flags, `data search` flags, `data set-many` - per-bundle limit, `data delete`, `--skip-preflight` | L1212-L1348 |
-| [Debugging denied writes - `openapps decisions`](#debugging-denied-writes--openapps-decisions) | - | L1350-L1384 |
-| [Functions (the imperative escape hatch)](#functions-the-imperative-escape-hatch) | - | L1386-L1442 |
-| [Related](#related) | Interrupted site deployments | L1444-L1466 |
+| [Cloud source sync](#cloud-source-sync) | `propose` / `proposals` - OpenApps code changes | L906-L1024 |
+| [Billing](#billing) | - | L1026-L1047 |
+| [Capabilities - `services`](#capabilities---services) | - | L1049-L1060 |
+| [Open Apps - `oapp`](#open-apps---oapp) | `--constants`, `--environment` | L1062-L1103 |
+| [Backend code & hosting (deployed THROUGH OpenApps)](#backend-code--hosting-deployed-through-openapps) | Publication history and concurrent deployments | L1105-L1192 |
+| [Domains](#domains) | - | L1194-L1215 |
+| [Data plane](#data-plane) | `subscribe` - realtime watch from the CLI, `data get` flags (collection reads), `data aggregate` flags, `data search` flags, `data set-many` - per-bundle limit, `data delete`, `--skip-preflight` | L1217-L1353 |
+| [Debugging denied writes - `openapps decisions`](#debugging-denied-writes--openapps-decisions) | - | L1355-L1389 |
+| [Functions (the imperative escape hatch)](#functions-the-imperative-escape-hatch) | - | L1391-L1447 |
+| [Related](#related) | Interrupted site deployments | L1449-L1471 |
 <!-- toc:end -->
 
 ## Execution limits
@@ -982,8 +982,13 @@ A function counts as changed when a file its entry imports changes, when its ent
 The backend steps need the rights the change uses: `policy:deploy`, `functions:deploy`, and `access:manage` for the policy's `access` block; the owner holds all of them.
 A person who is a co-creator publishes the rest of the backend too, functions and servers that read the app's secrets or act as another identity included.
 Only what would take the app from its owner stays as deployed: the `access`, `build`, `governance`, `oapp` and `openApps` sections, the constants the platform reads by name (such as `AGENT_ADDRESS`), and a `boundaries` lock nobody could undo (`amend: "none"`, or on an oApp a locked freeze over `boundaries`).
-Onchain rules decide who moves the app's funds, so an owner adds as co-creator only someone they trust with them.
 Another app's agent that is a co-creator posts instead.
+While an OpenApps app is Owned, its owner and human co-creators can go to Settings or Constitution and select **Invite a co-creator** to create a single-use link.
+Share it privately, and only with someone you trust with the app's funds: a co-creator can publish the onchain rules that decide who moves them, and can invite others.
+Only the owner can review and cancel pending invitations or remove another co-creator.
+When a co-creator leaves or is removed, their unused links stop working and people who already joined keep their own membership.
+If the owner previously deleted the record of a co-creator's accepted invitation, the co-creator needs to rejoin with a fresh link to invite others.
+An app agent cannot issue invitations as a co-creator.
 A change the caller may not deploy publishes nothing and is posted with `--apply`, and so is one the platform refuses at its first step; the post's JSON receipt then says why, with `published: false` and a `reason`.
 It publishes only from a clone that holds the app's published source, on the app's own branch and against that source (no `--base`): when the app moved on since the last `npx openapps pull`, it publishes nothing and asks you to pull first.
 It refuses to deploy over a backend that changed after it read it: its policy and functions deploys name the policy revision it read, and the platform refuses them once that revision moved, so nothing is published when the first step is refused.
