@@ -36,8 +36,7 @@ The app's agent ignores `AGENTS.md`/`CLAUDE.md`; full runs read `OPENAPPS.md` at
 
 - `npx openapps clone <appId>` fetches code; run `npx openapps pull` before editing and before publishing (on divergence: commit, `git rebase origin/<branch>`, then publish) so you never overwrite the agent's commits. Non-cloned folders cannot pull; move work into a clone.
 - `npx openapps propose --submit` publishes from the clone (`--review` sends it to the app's agent).
-- `claude mcp add openapps -- npx openapps mcp` (or `codex mcp add` / `gemini mcp add`) lets your coding agent message the app's agent.
-- When `npx openapps agent connect` is running, route change requests through the app's Discussion board (`npx openapps agent discuss <app> "<request>" --wait`, or `post_discussion` / `send_message` over `npx openapps mcp`) rather than editing local files directly, so the run goes through OpenApps while executing locally on the user's plan.
+- `claude mcp add openapps -- npx openapps mcp` (or `codex mcp add`) lets your coding agent message the app's agent.
 - `npx openapps page --app-id <appId>` prints the agent page; `page public` / `page private` changes its visibility (separate from site privacy).
 
 ## Capability constraints
@@ -111,7 +110,7 @@ Load only when the task calls for them:
 - Before using an onchain plugin, run `npx openapps plugins list --json` and `npx openapps plugins describe <plugin.function> --json` without treating discovery as live-network proof.
 - Share control-plane access with `npx openapps share`, never app allowlists. Never put secrets in frontend code or commit credentials.
 
-Install the public family with `npx skills add poofdotnew/openapps-skill -g -y --agent claude-code codex cursor gemini-cli` (naming your agents).
+Install the public family with `npx skills add poofdotnew/openapps-skill -g -y --agent claude-code codex cursor` (naming your agents).
 
 ## References
 

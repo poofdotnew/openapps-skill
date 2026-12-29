@@ -86,5 +86,6 @@ Do not load the local-key reference during normal onboarding; use it only when e
 - Read `openapps.json` first; its named `policy.json` is what deploys. Diff a policy generator's output against the committed file before running it; update or delete stale generators, never deploy stale output.
 - `npx openapps deploy` validates/compiles and refuses invalid policies before changes (no separate proof step).
 - After release-critical deploys, verify with `npx openapps apps inspect --app-id <id> --json`.
+- Publish a site with its source (`"sourcePush": true` in `openapps.json`, or `--with-source`). An OpenApps app's source page shows only code tied to the live site, so a changed site published without its source leaves that page with nothing to show until a publish carries it; this matters most for a project built from its own Git repository, whose `openapps.json` may lack the line. See [source sync](docs/source-sync.md#a-site-published-without-its-source).
 - Resolve hosted URLs from the site receipt or `npx openapps domains list --app-id <id> --env <environment> --json`; never invent a hostname.
 - Share access via `npx openapps share <email-or-wallet> --role admin|developer|viewer|billing`. Never commit credentials, sessions, tokens, or secrets.

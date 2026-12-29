@@ -16,13 +16,13 @@ Read only the line range you need.
 |---|---|---|
 | [Initialize](#initialize) | - | L28-L41 |
 | [Deploy](#deploy) | - | L43-L61 |
-| [Publish a web frontend](#publish-a-web-frontend) | - | L63-L85 |
-| [Give the app its own agent](#give-the-app-its-own-agent) | - | L87-L97 |
-| [Publish an Owned OpenApps frontend from local source](#publish-an-owned-openapps-frontend-from-local-source) | - | L99-L129 |
-| [Develop locally](#develop-locally) | - | L131-L142 |
-| [Confirm the release](#confirm-the-release) | - | L144-L151 |
-| [Existing project](#existing-project) | - | L153-L158 |
-| [Multiple app IDs from one project](#multiple-app-ids-from-one-project) | - | L160-L194 |
+| [Publish a web frontend](#publish-a-web-frontend) | - | L63-L86 |
+| [Give the app its own agent](#give-the-app-its-own-agent) | - | L88-L98 |
+| [Publish an Owned OpenApps frontend from local source](#publish-an-owned-openapps-frontend-from-local-source) | - | L100-L130 |
+| [Develop locally](#develop-locally) | - | L132-L143 |
+| [Confirm the release](#confirm-the-release) | - | L145-L152 |
+| [Existing project](#existing-project) | - | L154-L159 |
+| [Multiple app IDs from one project](#multiple-app-ids-from-one-project) | - | L161-L195 |
 <!-- toc:end -->
 
 ## Initialize
@@ -73,6 +73,7 @@ Never publish the project folder itself: every file in it would go public, its p
 
 The CLI packages the directory as one deterministic gzip-tar artifact and uploads it directly or through resumable multipart transport when needed.
 It does not sync project source unless `sourcePush` or `--with-source` explicitly requests that separate workflow.
+A changed site published without its source leaves an OpenApps app's source page with nothing to show, so confirm `"sourcePush": true` is in `openapps.json` (see [source-sync.md](source-sync.md#a-site-published-without-its-source)).
 
 If the upload receipt reports `liveUrlStatus: "not_mapped"` and the app has no mapped slug or active custom domain, claim a unique slug or follow the [custom-domain guide](domains.md).
 Keep an existing mapping unchanged.
